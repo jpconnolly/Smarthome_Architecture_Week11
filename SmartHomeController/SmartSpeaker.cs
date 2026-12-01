@@ -73,5 +73,9 @@ namespace SmartHomeController
             StopMusic();
         }
 
+        public override string toCSV()
+        {
+            return $" Speaker, {base.toCSV()},{Volume},{IsPlaying}";
+        }
     }
 }
