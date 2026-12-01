@@ -65,5 +65,21 @@
         {
             File.AppendAllLines(filePath, new string[] { device.ToCsv() });
         }
+        // REMOVE: writes the file again, without the line of this device
+        public void Remove(int deviceID)
+        {
+            string[] lines = File.ReadAllLines(filePath);
+            List<string> keptLines = new List<string>();
+            foreach (string line in lines)
+            {
+                string[] parts = line.Split(',');
+                int id = int.Parse(parts[1]);
+                if (id != deviceID)
+                {
+                    keptLines.Add(line);
+                }
+            }
+            File.WriteAllLines(filePath, keptLines);
+        }
     }
 }
