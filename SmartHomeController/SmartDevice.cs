@@ -55,5 +55,11 @@ namespace SmartHomeController
         {
             Console.WriteLine($"Device ID: {DeviceID}, Name: {DeviceName}, Status: {(Status ? "ON" : "OFF")}");
         }
+
+        // Turns the device into one line of a CSV file. Each subclass adds its own values.
+        public virtual string ToCsv()
+        {
+            return $"{DeviceID},{DeviceName},{Status}";
+        }
     }
 }

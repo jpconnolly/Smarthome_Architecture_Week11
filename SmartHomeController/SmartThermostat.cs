@@ -60,6 +60,10 @@ namespace SmartHomeController
             Console.WriteLine($"Current: {CurrentTemperature}C, Target: {TargetTemperature}C");
         }
 
-
+        // override: adds this device's own values to the CSV line
+        public override string ToCsv()
+        {
+            return $"Thermostat,{base.ToCsv()},{CurrentTemperature},{TargetTemperature}";
+        }
     }
 }

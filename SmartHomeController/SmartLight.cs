@@ -49,5 +49,10 @@ namespace SmartHomeController
             Console.WriteLine($"Brightness: {Brightness}%, Colour: {Colour}");
         }
 
+        // override: adds this device's own values to the CSV line
+        public override string ToCsv()
+        {
+            return $"Light,{base.ToCsv()},{Brightness},{Colour}";
+        }
     }
 }

@@ -69,6 +69,11 @@ namespace SmartHomeController
             Console.WriteLine($"Resolution: {Resolution}, {GetRecordingStatus()}");
         }
 
+        // override: adds this device's own values to the CSV line
+        public override string ToCsv()
+        {
+            return $"Camera,{base.ToCsv()},{Resolution},{RecordingStatus}";
+        }
     }
 
 }
