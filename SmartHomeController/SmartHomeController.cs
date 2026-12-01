@@ -323,10 +323,11 @@ namespace SmartHomeController
         private void RemoveOneDevice()
         {
             int id = ReadWholeNumber("Device ID: ");
-
             if (RemoveDevice(id))
             {
                 Console.WriteLine($"Device {id} has been removed.");
+                storage.Remove(id);
+                Console.WriteLine("Removed from the file.");
             }
             else
             {
