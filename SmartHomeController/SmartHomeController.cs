@@ -286,7 +286,10 @@ namespace SmartHomeController
             {
                 SmartDevice device = CreateDevice(type, id, name, on);
                 AddDevice(device);
-                Console.WriteLine($"Added:  + device.GetStatus()");
+                Console.WriteLine("Added:");
+                device.GetStatus();
+                storage.Add(device);
+                Console.WriteLine("Saved to the file.");
             }
             catch (ArgumentException ex)
             {
