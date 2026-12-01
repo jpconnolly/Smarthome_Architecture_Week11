@@ -8,6 +8,10 @@ namespace SmartHomeController
         // The controller keeps a list of devices. It never needs to know
         // which KIND of device is in the list: they are all SmartDevices.
         private List<SmartDevice> devices = new List<SmartDevice>();
+        // The file that keeps the devices between runs
+        private DeviceStorage storage = 
+            new DeviceStorage(Path.Combine(AppContext.BaseDirectory, "devices.csv"));
+
 
         // Public properties
         public int DeviceCount
@@ -126,6 +130,30 @@ namespace SmartHomeController
 
             AddDevice(new SmartThermostat(3, "Hall thermostat", true, 19.5, 21));
             AddDevice(new SmartSecurityCamera(4, "Front door camera", true, "1080p", true));
+        }
+
+        // Loads the devices from the file. The first time, it makes the file.
+        private void LoadDevices()
+        {
+            Console.WriteLine($"Device file: {storage.FilePath}");
+            if (storage.FileExists())
+            {
+                List<SmartDevice> loaded = storage.Load();
+                foreach (SmartDevice device in loaded)
+                {
+                    AddDevice(device);
+                }
+                Console.WriteLine($"Loaded {loaded.Count} device(s) from the file.");
+            }
+            else
+            {
+                AddStarterDevices();
+                foreach (SmartDevice device in devices)
+                {
+                    storage.Add(device);
+                }
+                Console.WriteLine("There was no file, so I created one with the starter devices.");
+            }
         }
 
         private void ShowMenu()
@@ -311,7 +339,7 @@ namespace SmartHomeController
             try
             {
                 SmartHomeController controller = new SmartHomeController();
-                controller.AddStarterDevices();
+                controller.LoadDevices();
 
                 bool running = true;
                 while (running)
